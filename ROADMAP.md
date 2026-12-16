@@ -4,12 +4,12 @@ This is the public roadmap for the ad-free repository. It moves as the project m
 
 ## Status
 
-Early setup. The contributor kit is live, and the next step is importing the game source from Google AI Studio.
+The first playable browser build is in the repo. Android packaging is next.
 
 ## Now
 
 - [x] **Open-source contributor kit.** README, contributing guide, code of conduct, security policy, roadmap, public project board, Discussions, issue forms and MIT licence.
-- [ ] **Import the AI Studio export.** Commit the game source and add exact run steps to the README.
+- [x] **Import the AI Studio export.** The game source is committed and the README has run and check steps.
 
 ## Next
 
@@ -25,7 +25,7 @@ Early setup. The contributor kit is live, and the next step is importing the gam
 ## Not planned
 
 - Ads, ad SDKs or ad identifiers
-- Gems, coins, energy timers or in-app purchases
+- Paid gems, coins, energy timers or in-app purchases. In-game cash and gems are earned by playing.
 - Accounts, analytics or telemetry
 
 Have an idea that fits? [Share it](https://github.com/nikolasgannon/missile-game/issues/new?template=feature-request.yml).

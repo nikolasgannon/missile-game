@@ -12,7 +12,7 @@ Missile Game is an Android arcade game built in Google AI Studio and released as
 
 Started by [Nikolas Gannon](https://nikolasgannon.com.au).
 
-> **Status: early days.** The game source is being imported from Google AI Studio into this repository. Star or watch the repo to follow along, and check the [roadmap](ROADMAP.md) for what lands next.
+> **Status: early access.** The first playable browser build is in the repo, with Android packaging next. Run it locally with the steps below, star or watch the repo to follow along, and check the [roadmap](ROADMAP.md) for what lands next.
 
 ## Why this exists
 
@@ -23,7 +23,7 @@ This repository is the ad-free edition. An ad-supported Android build is maintai
 ## The promise
 
 - **No ads.** No ad SDKs, no ad unit IDs, no pop-ups, no interstitials, no rewarded ads.
-- **No microtransactions.** No gems, coins, energy, timers or in-app purchases.
+- **No microtransactions.** No real-money purchases, no paid gem packs, no energy timers, no paywalls. Cash and gems inside the game are earned by playing.
 - **No tracking.** No analytics, no telemetry, no third-party trackers.
 - **No lock-in.** MIT licence, plain and readable. Own the game, fork it, improve it.
 
@@ -33,28 +33,62 @@ If you ever find any of those here, report it privately through the [Security ta
 
 See [ROADMAP.md](ROADMAP.md) for the full list, or follow live progress on the [public project board](https://github.com/users/nikolasgannon/projects/36). The short version
 
-- [ ] Import the Google AI Studio game source and publish run steps
+- [x] Import the Google AI Studio game source and publish run steps
 - [ ] Package the game as an Android app and share a debug build
 - [ ] Open up approachable gameplay, accessibility and docs issues for contributors
 - [ ] Release the ad-free Android build
 
-Screenshots and a playable build will land here as the game takes shape.
+Screenshots and an Android build are next. The web build runs locally today.
 
 ## Ways to help
 
 No coding needed to make a difference.
 
 - **Star the repo** so other players can find it
-- **Playtest** once the first build lands and tell us what breaks on your device
+- **Playtest** the web build and tell us what breaks on your device
 - **Share an idea** or report a bug with the short forms on GitHub
-- **Pick up a good first issue** once the game source is here
+- **Pick up a good first issue** as issues open up
 - **Tell a friend** who misses games that just let you play
 
 [Report a bug](https://github.com/nikolasgannon/missile-game/issues/new?template=bug-report.yml) or [share an idea](https://github.com/nikolasgannon/missile-game/issues/new?template=feature-request.yml). Questions, ideas and show and tell are welcome in [Discussions](https://github.com/nikolasgannon/missile-game/discussions). Everyone is welcome here, and we follow a [Code of Conduct](CODE_OF_CONDUCT.md). Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a Pull Request.
 
 ## Run it locally
 
-The game source lands here through the AI Studio import. Run and check steps will appear in this section as soon as it is committed.
+Requires Node.js 22 or newer and npm. Tested on Node 24.
+
+```bash
+git clone https://github.com/nikolasgannon/missile-game.git
+cd missile-game
+npm install
+npm run dev
+```
+
+Open http://localhost:3000, tap **Tap to Launch**, hold and drag to aim, then release to fly.
+
+No API key or env file is needed. The game runs in the browser and saves progress in `localStorage`.
+
+Checks before opening a Pull Request
+
+```bash
+npm run lint
+npm test
+npm run build
+```
+
+`npm test` runs the 23 game rule tests in `src/game/game.test.ts`.
+
+## What is in the game
+
+A mobile-first 3D arcade flight game built with React, Three.js and Vite.
+
+- 12 levels from Coral Atoll to Aether Fortress across tropical, desert, mountain, naval, arctic and sky biomes
+- Five missile craft, from the MK-1 Stinger to the Valkyrie Mach-6
+- Destructible targets, ground craters, fuel and glide physics, stage jettison and water skimming
+- Upgrades for Craft, Fuel and Profit, plus Tech Lab hardware, the Aero Hangar and the Auxiliary Booster
+- Supply Crates and the Tactical Spin Wheel that spend in-game cash and gems only
+- Sound effects with a mute toggle, and local saves in `localStorage`
+
+Imported from the Google AI Studio export "Missile & Aero Evolve" (app `9299d29f-c86e-41d7-b293-cf6449fc8bf7`) on 16 December 2026, renamed Missile Game for the open-source release.
 
 ## Project focus
 
