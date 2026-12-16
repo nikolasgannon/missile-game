@@ -1,4 +1,4 @@
-// Skinnable top-level configuration architecture for Missile & Aero Evolve
+// Skinnable top-level configuration architecture for Missile Game
 
 export type BiomeId =
   | 'tropical'
@@ -54,7 +54,7 @@ export const THEME_CONFIG: {
   accentDanger: string;
   biomes: Record<BiomeId, BiomePalette>;
 } = {
-  brandTitle: 'MISSILE & AERO EVOLVE',
+  brandTitle: 'MISSILE GAME',
   accentCash: '#22c55e',
   accentCore: '#22d3ee',
   accentDanger: '#ef4444',

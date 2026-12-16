@@ -61,7 +61,7 @@ export interface PlayerSave {
   settings: PlayerSettings;
 }
 
-export const SAVE_STORAGE_KEY = 'missile_aero_evolve_save_v2';
+export const SAVE_STORAGE_KEY = 'missile_game_save_v2';
 
 export function createDefaultSave(): PlayerSave {
   return {

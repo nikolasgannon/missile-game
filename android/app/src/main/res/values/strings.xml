@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Missile Game</string>
+    <string name="title_activity_main">Missile Game</string>
+    <string name="package_name">com.nikolasgannon.missilegame</string>
+    <string name="custom_url_scheme">com.nikolasgannon.missilegame</string>
+</resources>

@@ -4,16 +4,16 @@ This is the public roadmap for the ad-free repository. It moves as the project m
 
 ## Status
 
-The first playable browser build is in the repo. Android packaging is next.
+The web build runs locally and the Android debug APK builds. Playtesting and contributor issues are next.
 
 ## Now
 
 - [x] **Open-source contributor kit.** README, contributing guide, code of conduct, security policy, roadmap, public project board, Discussions, issue forms and MIT licence.
 - [x] **Import the AI Studio export.** The game source is committed and the README has run and check steps.
+- [x] **Android debug APK.** Capacitor wraps the web build in `android/`; the debug APK builds for Android 10 and newer.
 
 ## Next
 
-- [ ] **Android packaging.** Choose the packaging path and build a debug APK anyone can install.
 - [ ] **Good first issues.** Label approachable gameplay, accessibility and docs tasks for new contributors.
 - [ ] **Playtesting.** Share a build players can test on their own devices.
 

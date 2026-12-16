@@ -12,7 +12,7 @@ Missile Game is an Android arcade game built in Google AI Studio and released as
 
 Started by [Nikolas Gannon](https://nikolasgannon.com.au).
 
-> **Status: early access.** The first playable browser build is in the repo, with Android packaging next. Run it locally with the steps below, star or watch the repo to follow along, and check the [roadmap](ROADMAP.md) for what lands next.
+> **Status: early access.** The first playable browser build is in the repo and an Android debug APK builds from it. Run it locally with the steps below, star or watch the repo to follow along, and check the [roadmap](ROADMAP.md) for what lands next.
 
 ## Why this exists
 
@@ -34,11 +34,11 @@ If you ever find any of those here, report it privately through the [Security ta
 See [ROADMAP.md](ROADMAP.md) for the full list, or follow live progress on the [public project board](https://github.com/users/nikolasgannon/projects/36). The short version
 
 - [x] Import the Google AI Studio game source and publish run steps
-- [ ] Package the game as an Android app and share a debug build
+- [x] Package the game as an Android app and build a debug APK
 - [ ] Open up approachable gameplay, accessibility and docs issues for contributors
 - [ ] Release the ad-free Android build
 
-Screenshots and an Android build are next. The web build runs locally today.
+Screenshots, a shareable APK download and Playtesting are next. The web build runs locally and the Android debug APK builds today.
 
 ## Ways to help
 
@@ -77,6 +77,27 @@ npm run build
 
 `npm test` runs the 23 game rule tests in `src/game/game.test.ts`.
 
+## Android app
+
+The Android app wraps the same web build with Capacitor and lives in `android/`. It supports Android 10 (API 29) and newer and targets Android 17 (API 37). See [docs/decisions/0001-android-packaging.md](docs/decisions/0001-android-packaging.md) for why.
+
+Requires JDK 21 and the Android SDK with platform 37 and build-tools 36.0.0. Point `ANDROID_HOME` at your SDK or create `android/local.properties` with `sdk.dir=/path/to/sdk`.
+
+```bash
+npm install
+npm run android:apk
+```
+
+The debug APK lands at `android/app/build/outputs/apk/debug/app-debug.apk`. Install it on a connected phone or emulator with
+
+```bash
+adb install -r android/app/build/outputs/apk/debug/app-debug.apk
+```
+
+After changing web code, run `npm run android:sync` (or `npx cap sync android`) before rebuilding so the APK picks up the new `dist/`.
+
+Tested on the Android 17 emulator. Not yet tested on a physical phone or on Android 10 to 16 devices. The app icon and splash are still Capacitor defaults.
+
 ## What is in the game
 
 A mobile-first 3D arcade flight game built with React, Three.js and Vite.
@@ -88,7 +109,7 @@ A mobile-first 3D arcade flight game built with React, Three.js and Vite.
 - Supply Crates and the Tactical Spin Wheel that spend in-game cash and gems only
 - Sound effects with a mute toggle, and local saves in `localStorage`
 
-Imported from the Google AI Studio export "Missile & Aero Evolve" (app `9299d29f-c86e-41d7-b293-cf6449fc8bf7`) on 16 December 2026, renamed Missile Game for the open-source release.
+Imported from the Google AI Studio export "Missile & Aero Evolve" (app `9299d29f-c86e-41d7-b293-cf6449fc8bf7`) on 16 December 2026 and renamed to Missile Game for the open-source release.
 
 ## Project focus
 
