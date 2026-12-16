@@ -2,6 +2,16 @@
 
 Thanks for helping make a fun Android game that respects players. No ads, no gems, no paywalls, ever.
 
+This project is early and everyone is welcome, whether you write code, test builds, draw, write or just have a good idea.
+
+## Ways to help right now
+
+- **Star and share** the repo so other players can find it.
+- **Playtest** the first build when it lands and tell us what breaks on your device.
+- **Suggest an idea** or report a bug with the short forms below.
+- **Improve the docs** if something here is confusing or wrong.
+- **Pick up a good first issue** once the game source is imported. Look for the `good first issue` and `help wanted` labels.
+
 ## No coding needed
 
 Use our short forms on GitHub to flag problems or share ideas
@@ -16,9 +26,12 @@ Use our short forms on GitHub to flag problems or share ideas
 3. Run and check the steps in [README.md](README.md) before opening a Pull Request.
 4. Open a Pull Request targeting `main` for review.
 
+New to open source? That is fine. Open the Pull Request with what you have, ask questions in the issue, and Nik will help you get it over the line.
+
 ## Simple standards
 
 - **Ad-free always.** Any change that adds ads, tracking, payments or dark patterns will be closed.
+- **Focused changes.** One idea per Pull Request, so it is easy to review and easy to undo.
 - **Plain everyday language.** Write docs in clear Australian English with no em dashes, semicolons or colons in prose.
 - **No secrets.** Never commit keys, keystores, tokens or account details.
-- **Be kind and respectful.** Keep discussions welcoming and focused on the game.
+- **Be kind and respectful.** Read the [Code of Conduct](CODE_OF_CONDUCT.md) before you join in.

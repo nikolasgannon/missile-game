@@ -3,6 +3,9 @@ contact_links:
   - name: Read the contributing guide
     url: https://github.com/nikolasgannon/missile-game/blob/main/CONTRIBUTING.md
     about: See how to report a bug, share an idea or open a Pull Request.
+  - name: Read the roadmap
+    url: https://github.com/nikolasgannon/missile-game/blob/main/ROADMAP.md
+    about: See what is planned now, next and later.
   - name: Report a security or privacy problem privately
     url: https://github.com/nikolasgannon/missile-game/security/advisories/new
     about: Send security or privacy details to Nik privately instead of posting them publicly.
