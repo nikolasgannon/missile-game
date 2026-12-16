@@ -96,7 +96,7 @@ adb install -r android/app/build/outputs/apk/debug/app-debug.apk
 
 After changing web code, run `npm run android:sync` (or `npx cap sync android`) before rebuilding so the APK picks up the new `dist/`.
 
-Tested on Android 10 through 17 emulators (API 29, 30, 31, 33, 34, 35, 36 and 37). Not yet tested on a physical phone. The app icon and splash are still Capacitor defaults.
+Tested on Android 10 through 17 emulators (API 29, 30, 31, 33, 34, 35, 36 and 37) and on a CMF Phone 2 Pro running Android 16. The app icon and splash are still Capacitor defaults.
 
 The game needs Android System WebView 111 or newer. Android 10 and newer get WebView updates from Google Play. If WebView is older than 111, the app shows an update message instead of the game. Update **Android System WebView** in Google Play and reopen the app.
 

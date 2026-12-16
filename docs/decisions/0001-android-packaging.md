@@ -87,4 +87,4 @@ Tested on eight emulators with hardware GPU, all 1080 wide in portrait. Each pas
 
 `aapt2 dump badging`: package `com.nikolasgannon.missilegame`, label Missile Game, minSdk 29, targetSdk 37, supports small to xlarge screens, portrait and landscape allowed, only the INTERNET permission plus Capacitor's internal receiver permission.
 
-Not yet tested on a physical phone.
+Physical phone: CMF Phone 2 Pro (Nothing A001, Android 16, API 36, WebView 159, 1080x2392) over USB with adb. The debug APK installed, the 3D launch pad rendered edge to edge, and launch, aim and glide worked with the flight reaching 109 m and no crash.
