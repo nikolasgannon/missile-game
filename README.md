@@ -98,7 +98,7 @@ After changing web code, run `npm run android:sync` (or `npx cap sync android`) 
 
 Tested on Android 10 (API 29), Android 15 (API 35) and Android 17 (API 37) emulators. Not yet tested on a physical phone. The app icon and splash are still Capacitor defaults.
 
-The game needs Android System WebView 112 or newer. Android 10 and newer get WebView updates from Google Play. If an old phone shows a blank screen, update **Android System WebView** in Google Play and reopen the app.
+The game needs Android System WebView 111 or newer. Android 10 and newer get WebView updates from Google Play. If an old phone shows a blank screen, update **Android System WebView** in Google Play and reopen the app.
 
 ## What is in the game
 
