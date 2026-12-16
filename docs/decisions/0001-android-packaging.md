@@ -35,7 +35,7 @@ Wrap the production web build (`dist/`) with [Capacitor](https://capacitorjs.com
 
 ## Compatibility floor
 
-Android 10 (API 29) is the oldest supported version. Older phones are excluded on purpose: they no longer receive current Android System WebView and Chrome releases, and the 3D game needs a current WebView.
+Android 10 (API 29) is the oldest supported version. It needs Android System WebView 111 or newer (Chrome 111, March 2023). Android 10 and newer get Android System WebView updates from Google Play for as long as Google supports that Android version. A phone frozen on an old WebView, such as the 2021 WebView 91 inside the stock Android 10 emulator image, fails to parse the modern bundle and shows a blank screen until Android System WebView is updated in Google Play.
 
 ## Consequences
 
@@ -66,6 +66,12 @@ The APK lands at `android/app/build/outputs/apk/debug/app-debug.apk`.
 
 ## Verification
 
-- Android 17 (API 37) emulator, 1080x2400, hardware GPU: the debug APK installs, opens to the 3D launch pad, launch enters aim mode, and drag and release flies the missile.
-- `aapt2 dump badging`: package `com.nikolasgannon.missilegame`, label Missile Game, minSdk 29, targetSdk 37, portrait and landscape allowed, only the INTERNET permission plus Capacitor's own internal receiver permission.
-- Not yet tested on a physical phone or on Android 10 to 16 devices.
+Tested on three emulators with hardware GPU, all 1080 wide in portrait. Each run installed the debug APK, opened the 3D launch pad, tapped **Tap to Launch** into aim mode, then dragged and released to fly the missile with HUD and craters:
+
+- Android 10 (API 29), WebView 124. This is the minimum supported version. Stock WebView 91 failed with a JavaScript syntax error until WebView was updated to 124, the same update Google Play provides.
+- Android 15 (API 35), WebView 124. Closest to the CMF Phone 2 Pro software.
+- Android 17 (API 37), WebView 145. Newest release.
+
+`aapt2 dump badging`: package `com.nikolasgannon.missilegame`, label Missile Game, minSdk 29, targetSdk 37, supports small to xlarge screens, portrait and landscape allowed, only the INTERNET permission plus Capacitor's internal receiver permission.
+
+Not yet tested on a physical phone.
