@@ -1,0 +1,25 @@
+name: Share an idea
+description: Suggest a feature, gameplay tweak, or accessibility improvement. Ideas must keep the game ad-free.
+title: "[Idea] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What would make the game better?
+      placeholder: Share what is missing, annoying or hard to use.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Your idea
+      placeholder: Describe how you picture it working.
+    validations:
+      required: true
+  - type: checkboxes
+    id: willing
+    attributes:
+      label: Want to help build it?
+      options:
+        - label: I would like to fork the repo and open a Pull Request once agreed.

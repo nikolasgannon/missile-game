@@ -1,22 +1,29 @@
-# Missile Game (ad-free)
+# Missile Game
 
-The ad-free Android build of Missile Game, and the gameplay source of truth for both versions.
+A free, open-source, ad-free Android game. No ads, no gems, no in-app purchases.
 
-Status: project setup only. The game source (Google AI Studio export) is not imported yet.
+The game is built in Google AI Studio and is being imported into this repository. This is the ad-free edition. An ad-supported Android build is maintained separately and is not part of this repository.
 
-## Board
+## The promise
 
-- Project: https://github.com/users/nikolasgannon/projects/36
-- Master plan: https://github.com/nikolasgannon/missile-game/issues/1
-- Import the game: https://github.com/nikolasgannon/missile-game/issues/2
+- **No ads.** No ad SDKs, no ad unit IDs, no pop-ups, no interstitials, no rewarded ads.
+- **No microtransactions.** No gems, coins, energy, timers or in-app purchases.
+- **No tracking.** No analytics, no telemetry, no third-party trackers.
 
-## What lives where
+If you ever find any of those here, report it privately through the [Security tab](https://github.com/nikolasgannon/missile-game/security/advisories/new) or open an issue.
 
-- `missile-game` (this repo): shared gameplay and the ad-free build. No ad SDKs, ad unit IDs or billing, ever.
-- [`missile-game-full`](https://github.com/nikolasgannon/missile-game-full): the ad-supported Android build for Google Play.
+## Contributing
 
-Gameplay changes land here first, then get copied into `missile-game-full`.
+Everyone is welcome to help, coder or not.
 
-## Run locally
+- [Report a bug](https://github.com/nikolasgannon/missile-game/issues/new?template=bug-report.yml)
+- [Share an idea](https://github.com/nikolasgannon/missile-game/issues/new?template=feature-request.yml)
+- Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a Pull Request
 
-Not imported yet. Issue #2 fills this in once the AI Studio export is committed.
+## Run it locally
+
+The game source lands here through the AI Studio import. Run and check steps will be added to this section as soon as it is committed.
+
+## Licence
+
+MIT. See [LICENSE](LICENSE).
