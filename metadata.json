@@ -1,0 +1,6 @@
+{
+  "name": "Missile Game",
+  "description": "High-craft 3D mobile arcade flight and trajectory challenge featuring evolving missiles, fighter planes, 12 biomes from tropical islands to sky fortresses, Tech Lab hardware, and non-ad Supply Crates.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

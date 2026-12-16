@@ -7,10 +7,10 @@ This project is early and everyone is welcome, whether you write code, test buil
 ## Ways to help right now
 
 - **Star and share** the repo so other players can find it.
-- **Playtest** the first build when it lands and tell us what breaks on your device.
+- **Playtest** the web build and tell us what breaks on your device.
 - **Suggest an idea** or report a bug with the short forms below.
 - **Improve the docs** if something here is confusing or wrong.
-- **Pick up a good first issue** once the game source is imported. Look for the `good first issue` and `help wanted` labels.
+- **Pick up a good first issue** as issues open up. Look for the `good first issue` and `help wanted` labels.
 
 ## No coding needed
 
