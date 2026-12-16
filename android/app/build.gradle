@@ -7,6 +7,17 @@ def junitVersion = rootProject.ext.junitVersion
 def androidxJunitVersion = rootProject.ext.androidxJunitVersion
 def androidxEspressoCoreVersion = rootProject.ext.androidxEspressoCoreVersion
 
+def releaseKeystorePropsPath = System.getenv("MISSILE_KEYSTORE_PROPERTIES")
+if (!releaseKeystorePropsPath) {
+    releaseKeystorePropsPath = "${System.getProperty('user.home')}/.missile-game/keystore.properties"
+}
+def releaseKeystorePropsFile = file(releaseKeystorePropsPath)
+def releaseKeystoreProps = new Properties()
+if (releaseKeystorePropsFile.exists()) {
+    releaseKeystorePropsFile.withInputStream { stream -> releaseKeystoreProps.load(stream) }
+}
+def hasReleaseKeystore = releaseKeystorePropsFile.exists()
+
 android {
     namespace = "com.nikolasgannon.missilegame"
     compileSdk = rootProject.ext.compileSdkVersion
@@ -14,7 +25,7 @@ android {
         applicationId "com.nikolasgannon.missilegame"
         minSdkVersion rootProject.ext.minSdkVersion
         versionCode 1
-        versionName "1.0"
+        versionName "1.0.0"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
@@ -22,10 +33,23 @@ android {
             ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
     }
+    signingConfigs {
+        release {
+            if (hasReleaseKeystore) {
+                storeFile file(releaseKeystoreProps['storeFile'])
+                storePassword releaseKeystoreProps['storePassword']
+                keyAlias releaseKeystoreProps['keyAlias']
+                keyPassword releaseKeystoreProps['keyPassword']
+            }
+        }
+    }
     buildTypes {
         release {
             minifyEnabled true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            if (hasReleaseKeystore) {
+                signingConfig signingConfigs.release
+            }
         }
     }
 }

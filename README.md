@@ -100,6 +100,22 @@ Tested on Android 10 through 17 emulators (API 29, 30, 31, 33, 34, 35, 36 and 37
 
 The game needs Android System WebView 111 or newer. Android 10 and newer get WebView updates from Google Play. If WebView is older than 111, the app shows an update message instead of the game. Update **Android System WebView** in Google Play and reopen the app.
 
+### Release build
+
+Current ad-free Android version: **1.0.0** (versionCode 1).
+
+```bash
+npm run android:release
+```
+
+The signed release APK lands at `android/app/build/outputs/apk/release/app-release.apk`.
+
+Release signing reads a keystore kept outside this repository: `~/.missile-game/keystore.properties` by default, or set `MISSILE_KEYSTORE_PROPERTIES` to another path. That file points at the keystore (`~/.missile-game/missile-game-release.jks` for Nik) plus the alias and passwords. No key material ever goes in this repo. Without that file the release build still compiles, as an unsigned APK.
+
+The release APK uses a different signing key from the debug APK, so switching a phone from the debug build to the release build needs an uninstall first, which clears local saves. Back up the keystore offline. Losing it means future updates need a new signing identity.
+
+The release manifest and dependencies stay clean: zero ad SDKs, ad unit IDs or billing libraries, and only `INTERNET` plus Capacitor's internal receiver permission.
+
 ## What is in the game
 
 A mobile-first 3D arcade flight game built with React, Three.js and Vite.
