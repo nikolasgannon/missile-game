@@ -18,6 +18,11 @@ Use our short forms on GitHub to flag problems or share ideas
 
 - [Report a bug](https://github.com/nikolasgannon/missile-game/issues/new?template=bug-report.yml)
 - [Share an idea](https://github.com/nikolasgannon/missile-game/issues/new?template=feature-request.yml)
+- [Ask a question or start a chat](https://github.com/nikolasgannon/missile-game/discussions) in Discussions
+
+## Track progress
+
+Live work sits on the [public project board](https://github.com/users/nikolasgannon/projects/36). See [ROADMAP.md](ROADMAP.md) for the plain-language version.
 
 ## Making code or content changes
 

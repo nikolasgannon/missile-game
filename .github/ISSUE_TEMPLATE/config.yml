@@ -6,6 +6,9 @@ contact_links:
   - name: Read the roadmap
     url: https://github.com/nikolasgannon/missile-game/blob/main/ROADMAP.md
     about: See what is planned now, next and later.
+  - name: Ask a question or start a chat
+    url: https://github.com/nikolasgannon/missile-game/discussions
+    about: Use Discussions for questions, ideas and show and tell.
   - name: Report a security or privacy problem privately
     url: https://github.com/nikolasgannon/missile-game/security/advisories/new
     about: Send security or privacy details to Nik privately instead of posting them publicly.

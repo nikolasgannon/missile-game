@@ -5,6 +5,7 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Ads: none](https://img.shields.io/badge/ads-none-brightgreen.svg)](#the-promise)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
+[![Public board](https://img.shields.io/badge/board-public%20roadmap-blue)](https://github.com/users/nikolasgannon/projects/36)
 [![Built in Google AI Studio](https://img.shields.io/badge/built%20in-Google%20AI%20Studio-4285F4?logo=google&logoColor=white)](https://aistudio.google.com/)
 
 Missile Game is an Android arcade game built in Google AI Studio and released as open source. No ads, no gems, no energy timers, no in-app purchases. Just the game.
@@ -30,7 +31,7 @@ If you ever find any of those here, report it privately through the [Security ta
 
 ## Roadmap
 
-See [ROADMAP.md](ROADMAP.md) for the full list. The short version
+See [ROADMAP.md](ROADMAP.md) for the full list, or follow live progress on the [public project board](https://github.com/users/nikolasgannon/projects/36). The short version
 
 - [ ] Import the Google AI Studio game source and publish run steps
 - [ ] Package the game as an Android app and share a debug build
@@ -49,7 +50,7 @@ No coding needed to make a difference.
 - **Pick up a good first issue** once the game source is here
 - **Tell a friend** who misses games that just let you play
 
-[Report a bug](https://github.com/nikolasgannon/missile-game/issues/new?template=bug-report.yml) or [share an idea](https://github.com/nikolasgannon/missile-game/issues/new?template=feature-request.yml). Everyone is welcome here, and we follow a [Code of Conduct](CODE_OF_CONDUCT.md). Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a Pull Request.
+[Report a bug](https://github.com/nikolasgannon/missile-game/issues/new?template=bug-report.yml) or [share an idea](https://github.com/nikolasgannon/missile-game/issues/new?template=feature-request.yml). Questions, ideas and show and tell are welcome in [Discussions](https://github.com/nikolasgannon/missile-game/discussions). Everyone is welcome here, and we follow a [Code of Conduct](CODE_OF_CONDUCT.md). Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a Pull Request.
 
 ## Run it locally
 

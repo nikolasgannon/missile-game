@@ -8,7 +8,7 @@ Early setup. The contributor kit is live, and the next step is importing the gam
 
 ## Now
 
-- [x] **Open-source contributor kit.** README, contributing guide, code of conduct, security policy, roadmap, issue forms and MIT licence.
+- [x] **Open-source contributor kit.** README, contributing guide, code of conduct, security policy, roadmap, public project board, Discussions, issue forms and MIT licence.
 - [ ] **Import the AI Studio export.** Commit the game source and add exact run steps to the README.
 
 ## Next
