@@ -35,7 +35,9 @@ Wrap the production web build (`dist/`) with [Capacitor](https://capacitorjs.com
 
 ## Compatibility floor
 
-Android 10 (API 29) is the oldest supported version. It needs Android System WebView 111 or newer (Chrome 111, March 2023). Android 10 and newer get Android System WebView updates from Google Play for as long as Google supports that Android version. A phone frozen on an old WebView, such as the 2021 WebView 91 inside the stock Android 10 emulator image, fails to parse the modern bundle and shows a blank screen until Android System WebView is updated in Google Play.
+Android 10 (API 29) is the oldest supported version. It needs Android System WebView 111 or newer (Chrome 111, March 2023), the browser baseline for Tailwind 4 and the Vite 8 build. Android 10 and newer get Android System WebView updates from Google Play for as long as Google supports that Android version.
+
+When the WebView is older than 111, or the app has not booted within 6 seconds, `index.html` shows an **Update Android System WebView** message with instructions to update it in Google Play. That covers the stock Android 10 to 12 emulator images (WebView 91, JavaScript syntax error, blank screen) and Android 13 (WebView 109, the game runs without colours or 3D background). Updating WebView to 124 makes those versions work fully.
 
 ## Consequences
 
@@ -66,11 +68,22 @@ The APK lands at `android/app/build/outputs/apk/debug/app-debug.apk`.
 
 ## Verification
 
-Tested on three emulators with hardware GPU, all 1080 wide in portrait. Each run installed the debug APK, opened the 3D launch pad, tapped **Tap to Launch** into aim mode, then dragged and released to fly the missile with HUD and craters:
+Tested on eight emulators with hardware GPU, all 1080 wide in portrait. Each passing run installed the debug APK, opened the 3D launch pad, tapped **Tap to Launch** into aim mode, then dragged and released to fly the missile with HUD and craters:
 
-- Android 10 (API 29), WebView 124. This is the minimum supported version. Stock WebView 91 failed with a JavaScript syntax error until WebView was updated to 124, the same update Google Play provides.
-- Android 15 (API 35), WebView 124. Closest to the CMF Phone 2 Pro software.
-- Android 17 (API 37), WebView 145. Newest release.
+| Android | API | WebView | Result |
+|---|---|---|---|
+| 10 | 29 | 124 | Pass, WebView updated from stock 91 |
+| 11 | 30 | 124 | Pass, WebView updated from stock 91 |
+| 12 | 31 | 124 | Pass, WebView updated from stock 91 |
+| 13 | 33 | 124 | Pass, WebView updated from stock 109 |
+| 14 | 34 | 113 | Pass on stock WebView |
+| 15 | 35 | 124 | Pass on stock WebView, closest to the CMF Phone 2 Pro software |
+| 16 | 36 | 133 | Pass on stock WebView |
+| 17 | 37 | 145 | Pass on stock WebView |
+
+- Stock WebView 91 (Android 10 to 12 images) fails with a JavaScript syntax error. With the help overlay in place the player sees the update message instead of a blank screen. Updating WebView to 124 makes those versions work.
+- Stock WebView 109 (Android 13 image) runs the game but loses colours and the 3D background. The overlay catches it by version. Updating to 124 makes it work.
+- One freshly booted Android 14 emulator run needed more than 30 seconds to draw its first frame, then rendered normally.
 
 `aapt2 dump badging`: package `com.nikolasgannon.missilegame`, label Missile Game, minSdk 29, targetSdk 37, supports small to xlarge screens, portrait and landscape allowed, only the INTERNET permission plus Capacitor's internal receiver permission.
 
