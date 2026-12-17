@@ -2,17 +2,26 @@
 
 **A proper arcade game, free, open source and completely ad-free.**
 
+[![Download APK](https://img.shields.io/badge/download-APK%20v1.0.0-brightgreen)](https://github.com/nikolasgannon/missile-game/releases/tag/v1.0.0)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Ads: none](https://img.shields.io/badge/ads-none-brightgreen.svg)](#the-promise)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 [![Public board](https://img.shields.io/badge/board-public%20roadmap-blue)](https://github.com/users/nikolasgannon/projects/36)
 [![Built in Google AI Studio](https://img.shields.io/badge/built%20in-Google%20AI%20Studio-4285F4?logo=google&logoColor=white)](https://aistudio.google.com/)
 
-Missile Game is an Android arcade game built in Google AI Studio and released as open source. No ads, no gems, no energy timers, no in-app purchases. Just the game.
+Missile Game is an Android arcade game built in Google AI Studio and released as open source. No ads, no paid gems, no energy timers, no in-app purchases. Just the game.
 
 Started by [Nikolas Gannon](https://nikolasgannon.com.au).
 
-> **Status: early access.** The first playable browser build is in the repo and an Android debug APK builds from it. Run it locally with the steps below, star or watch the repo to follow along, and check the [roadmap](ROADMAP.md) for what lands next.
+> **Status: playtest v1.0.0.** The first signed ad-free APK is live on the [Releases page](https://github.com/nikolasgannon/missile-game/releases/tag/v1.0.0). See the [roadmap](ROADMAP.md) for what lands next.
+
+## Install on your Android phone
+
+1. Download [missile-game-v1.0.0-adfree.apk](https://github.com/nikolasgannon/missile-game/releases/download/v1.0.0/missile-game-v1.0.0-adfree.apk).
+2. Open the file on your phone. If Android asks, allow installs from your browser or file manager (Settings > Apps > Special app access > Install unknown apps).
+3. Install and play. No account, no ads, no purchases. Progress stays on your phone.
+
+Needs Android 10 (API 29) or newer with Android System WebView 111 or newer. If an old phone shows an update message instead of the game, update **Android System WebView** in Google Play and reopen the app. All builds are listed on the [Releases page](https://github.com/nikolasgannon/missile-game/releases).
 
 ## Why this exists
 
@@ -34,18 +43,17 @@ If you ever find any of those here, report it privately through the [Security ta
 See [ROADMAP.md](ROADMAP.md) for the full list, or follow live progress on the [public project board](https://github.com/users/nikolasgannon/projects/36). The short version
 
 - [x] Import the Google AI Studio game source and publish run steps
-- [x] Package the game as an Android app and build a debug APK
+- [x] Package the game as an Android app, test it on Android 10 to 17 and a real phone
+- [x] Publish the signed v1.0.0 playtest APK
 - [ ] Open up approachable gameplay, accessibility and docs issues for contributors
-- [ ] Release the ad-free Android build
-
-Screenshots, a shareable APK download and Playtesting are next. The web build runs locally and the Android debug APK builds today.
+- [ ] Stable ad-free release: proper icon and splash, screenshots, wider playtesting
 
 ## Ways to help
 
 No coding needed to make a difference.
 
 - **Star the repo** so other players can find it
-- **Playtest** the web build and tell us what breaks on your device
+- **Install the APK** and tell us what breaks on your phone
 - **Share an idea** or report a bug with the short forms on GitHub
 - **Pick up a good first issue** as issues open up
 - **Tell a friend** who misses games that just let you play
@@ -63,11 +71,9 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:3000, tap **Tap to Launch**, hold and drag to aim, then release to fly.
+Open http://localhost:3000, tap **Tap to Launch**, hold and drag to aim, then release to fly. No API key or env file is needed. Progress saves in `localStorage`.
 
-No API key or env file is needed. The game runs in the browser and saves progress in `localStorage`.
-
-Checks before opening a Pull Request
+Checks before opening a Pull Request (also run in CI)
 
 ```bash
 npm run lint
@@ -77,44 +83,26 @@ npm run build
 
 `npm test` runs the 23 game rule tests in `src/game/game.test.ts`.
 
-## Android app
+## Build the Android app
 
-The Android app wraps the same web build with Capacitor and lives in `android/`. It supports Android 10 (API 29) and newer and targets Android 17 (API 37). See [docs/decisions/0001-android-packaging.md](docs/decisions/0001-android-packaging.md) for why.
+The Android app wraps the same web build with Capacitor and lives in `android/`. It supports Android 10 (API 29) and newer and targets Android 17 (API 37). Requires JDK 21 and the Android SDK with platform 37 and build-tools 36.0.0. Point `ANDROID_HOME` at your SDK or create `android/local.properties` with `sdk.dir=/path/to/sdk`.
 
-Requires JDK 21 and the Android SDK with platform 37 and build-tools 36.0.0. Point `ANDROID_HOME` at your SDK or create `android/local.properties` with `sdk.dir=/path/to/sdk`.
-
-```bash
-npm install
-npm run android:apk
-```
-
-The debug APK lands at `android/app/build/outputs/apk/debug/app-debug.apk`. Install it on a connected phone or emulator with
-
-```bash
-adb install -r android/app/build/outputs/apk/debug/app-debug.apk
-```
-
-After changing web code, run `npm run android:sync` (or `npx cap sync android`) before rebuilding so the APK picks up the new `dist/`.
-
-Tested on Android 10 through 17 emulators (API 29, 30, 31, 33, 34, 35, 36 and 37) and on a CMF Phone 2 Pro running Android 16. The app icon and splash are still Capacitor defaults.
-
-The game needs Android System WebView 111 or newer. Android 10 and newer get WebView updates from Google Play. If WebView is older than 111, the app shows an update message instead of the game. Update **Android System WebView** in Google Play and reopen the app.
-
-### Release build
+| Task | Command | Output |
+|---|---|---|
+| Sync web build into Android | `npm run android:sync` | `android/app/src/main/assets/public` |
+| Debug APK | `npm run android:apk` | `android/app/build/outputs/apk/debug/app-debug.apk` |
+| Signed release APK | `npm run android:release` | `android/app/build/outputs/apk/release/app-release.apk` |
+| Install release on a connected phone | `adb install -r android/app/build/outputs/apk/release/app-release.apk` | |
 
 Current ad-free Android version: **1.0.0** (versionCode 1).
 
-```bash
-npm run android:release
-```
-
-The signed release APK lands at `android/app/build/outputs/apk/release/app-release.apk`.
-
 Release signing reads a keystore kept outside this repository: `~/.missile-game/keystore.properties` by default, or set `MISSILE_KEYSTORE_PROPERTIES` to another path. That file points at the keystore (`~/.missile-game/missile-game-release.jks` for Nik) plus the alias and passwords. No key material ever goes in this repo. Without that file the release build still compiles, as an unsigned APK.
 
-The release APK uses a different signing key from the debug APK, so switching a phone from the debug build to the release build needs an uninstall first, which clears local saves. Back up the keystore offline. Losing it means future updates need a new signing identity.
+The release APK uses a different signing key from the debug APK, so switching a phone from debug to release needs an uninstall first, which clears local saves. Back up the keystore offline. Losing it means future updates need a new signing identity.
 
-The release manifest and dependencies stay clean: zero ad SDKs, ad unit IDs or billing libraries, and only `INTERNET` plus Capacitor's internal receiver permission.
+Tested on Android 10 through 17 emulators (API 29, 30, 31, 33, 34, 35, 36 and 37) and on a CMF Phone 2 Pro running Android 16. The app icon and splash are still Capacitor placeholders.
+
+Why Capacitor and how the Android floor was chosen: [docs/decisions/0001-android-packaging.md](docs/decisions/0001-android-packaging.md).
 
 ## What is in the game
 
@@ -128,6 +116,20 @@ A mobile-first 3D arcade flight game built with React, Three.js and Vite.
 - Sound effects with a mute toggle, and local saves in `localStorage`
 
 Imported from the Google AI Studio export "Missile & Aero Evolve" (app `9299d29f-c86e-41d7-b293-cf6449fc8bf7`) on 16 December 2026 and renamed to Missile Game for the open-source release.
+
+## Project structure
+
+```text
+src/
+  App.tsx              top-level UI state, modals, save wiring, HUD callbacks
+  components/          HUDs, modals, upgrade dock and SVG icons
+  game/                config, economy, physics, engine, models, textures, audio, pools, tests
+android/               committed Capacitor Android project
+docs/                  architecture map and decision notes
+capacitor.config.ts    Android app ID, name and web directory
+```
+
+Full map, run flow and where to change things: [docs/architecture.md](docs/architecture.md).
 
 ## Project focus
 
