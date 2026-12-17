@@ -7,7 +7,7 @@ This project is early and everyone is welcome, whether you write code, test buil
 ## Ways to help right now
 
 - **Star and share** the repo so other players can find it.
-- **Playtest** the web build and tell us what breaks on your device.
+- **Playtest** the [latest APK](https://github.com/nikolasgannon/missile-game/releases) or the web build and tell us what breaks on your device.
 - **Suggest an idea** or report a bug with the short forms below.
 - **Improve the docs** if something here is confusing or wrong.
 - **Pick up a good first issue** as issues open up. Look for the `good first issue` and `help wanted` labels.
@@ -27,9 +27,10 @@ Live work sits on the [public project board](https://github.com/users/nikolasgan
 ## Making code or content changes
 
 1. Fork this repository and create a new branch off `main`.
-2. Keep the ad-free promise. No ads, ad SDKs, trackers, analytics, in-app purchases or gem shops.
-3. Run and check the steps in [README.md](README.md) before opening a Pull Request.
-4. Open a Pull Request targeting `main` for review.
+2. Use [docs/architecture.md](docs/architecture.md) to find the right module before editing.
+3. Keep the ad-free promise. No ads, ad SDKs, trackers, analytics, in-app purchases or gem shops.
+4. Run and check the steps in [README.md](README.md) before opening a Pull Request.
+5. Open a Pull Request targeting `main` for review.
 
 New to open source? That is fine. Open the Pull Request with what you have, ask questions in the issue, and Nik will help you get it over the line.
 

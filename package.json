@@ -1,13 +1,13 @@
 {
   "name": "missile-game",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite --port=3000 --host=0.0.0.0",
     "build": "vite build",
     "preview": "vite preview",
-    "clean": "rm -rf dist server.js",
+    "clean": "rm -rf dist",
     "lint": "tsc --noEmit",
     "test": "tsx --test src/game/game.test.ts",
     "android:sync": "npm run build && cap sync android",
@@ -34,5 +34,9 @@
     "tailwindcss": "^4.3.3",
     "tsx": "^4.21.0",
     "typescript": "^7.0.2"
+  },
+  "clean": "rm -rf dist",
+  "engines": {
+    "node": ">=22"
   }
 }
