@@ -1,8 +1,8 @@
 # 1. Android packaging with Capacitor
 
-- Date: 17 December 2026
-- Status: Accepted
-- Card: `#3` Pick Android packaging path and build a debug APK
+- Date, 17 December 2026
+- Status, Accepted
+- Card `#3`, Pick Android packaging path and build a debug APK
 
 ## Context
 
@@ -12,9 +12,9 @@ Missile Game is a web game built in Google AI Studio with React 19, Vite 8 and T
 
 Wrap the production web build (`dist/`) with [Capacitor](https://capacitorjs.com) 9 and commit the generated Android project in `android/`.
 
-- App ID: `com.nikolasgannon.missilegame`
-- App name: Missile Game
-- Web directory: `dist`
+- App ID `com.nikolasgannon.missilegame`
+- App name Missile Game
+- Web directory `dist`
 - `minSdkVersion` 29 (Android 10, 2019) and newer
 - `compileSdkVersion` and `targetSdkVersion` 37 (Android 17)
 - Orientation follows the device. The layout works in portrait and landscape.
@@ -29,9 +29,9 @@ Wrap the production web build (`dist/`) with [Capacitor](https://capacitorjs.com
 
 ## Alternatives considered
 
-- **Trusted Web Activity**: needs a hosted HTTPS site and Digital Asset Links, and offline play is weaker. Not chosen.
-- **Cordova**: older tooling and fewer maintained plugins than Capacitor. Not chosen.
-- **Native rewrite**: throws away the working Three.js build. Not chosen.
+- **Trusted Web Activity** needs a hosted HTTPS site and Digital Asset Links, and offline play is weaker. Not chosen.
+- **Cordova** has older tooling and fewer maintained plugins than Capacitor. Not chosen.
+- **Native rewrite** throws away the working Three.js build. Not chosen.
 
 ## Compatibility floor
 
@@ -68,7 +68,7 @@ The APK lands at `android/app/build/outputs/apk/debug/app-debug.apk`.
 
 ## Verification
 
-Tested on eight emulators with hardware GPU, all 1080 wide in portrait. Each passing run installed the debug APK, opened the 3D launch pad, tapped **Tap to Launch** into aim mode, then dragged and released to fly the missile with HUD and craters:
+Tested on eight emulators with hardware GPU, all 1080 wide in portrait. Each passing run installed the debug APK, opened the 3D launch pad, tapped **Tap to Launch** into aim mode, then dragged and released to fly the missile with HUD and craters.
 
 | Android | API | WebView | Result |
 |---|---|---|---|
@@ -85,6 +85,6 @@ Tested on eight emulators with hardware GPU, all 1080 wide in portrait. Each pas
 - Stock WebView 109 (Android 13 image) runs the game but loses colours and the 3D background. The overlay catches it by version. Updating to 124 makes it work.
 - One freshly booted Android 14 emulator run needed more than 30 seconds to draw its first frame, then rendered normally.
 
-`aapt2 dump badging`: package `com.nikolasgannon.missilegame`, label Missile Game, minSdk 29, targetSdk 37, supports small to xlarge screens, portrait and landscape allowed, only the INTERNET permission plus Capacitor's internal receiver permission.
+`aapt2 dump badging` shows package `com.nikolasgannon.missilegame`, label Missile Game, minSdk 29, targetSdk 37, supports small to xlarge screens, portrait and landscape allowed, only the INTERNET permission plus Capacitor's internal receiver permission.
 
-Physical phone: CMF Phone 2 Pro (Nothing A001, Android 16, API 36, WebView 159, 1080x2392) over USB with adb. The debug APK installed, the 3D launch pad rendered edge to edge, and launch, aim and glide worked with the flight reaching 109 m and no crash.
+Physical phone testing used a CMF Phone 2 Pro (Nothing A001, Android 16, API 36, WebView 159, 1080x2392) over USB with adb. The debug APK installed, the 3D launch pad rendered edge to edge, and launch, aim and glide worked with the flight reaching 109 m and no crash.

@@ -4,22 +4,23 @@ This is the public roadmap for the ad-free repository. It moves as the project m
 
 ## Status
 
-The web build runs locally and the Android debug APK builds. Playtesting and contributor issues are next.
+The signed v1.0.0 playtest APK is on GitHub Releases. Good first issues and wider playtesting are next.
 
 ## Now
 
 - [x] **Open-source contributor kit.** README, contributing guide, code of conduct, security policy, roadmap, public project board, Discussions, issue forms and MIT licence.
-- [x] **Import the AI Studio export.** The game source is committed and the README has run and check steps.
-- [x] **Android debug APK.** Capacitor wraps the web build in `android/`; the debug APK builds for Android 10 and newer.
+- [x] **Import the AI Studio export.** The game source is committed, with run and check steps plus an architecture map.
+- [x] **Android debug and release builds.** Capacitor wraps the web build in `android/` for Android 10 and newer, with a signed release build and CI checks.
+- [x] **Playtest APK v1.0.0.** Signed ad-free APK on GitHub Releases, tested on Android 10 to 17 emulators and a CMF Phone 2 Pro.
 
 ## Next
 
 - [ ] **Good first issues.** Label approachable gameplay, accessibility and docs tasks for new contributors.
-- [ ] **Playtesting.** Share a build players can test on their own devices.
+- [ ] **Wider playtesting.** Collect phone reports and fix the rough edges.
 
 ## Later
 
-- [ ] **Ad-free Android release.** Package the clean build with zero ad or billing code and permissions, ready to install or publish.
+- [ ] **Stable ad-free release.** Proper app icon and splash, screenshots, then a full (non pre-release) v1.1 build.
 - [ ] **Community showcase.** List translations, accessibility improvements and games built by contributors.
 
 ## Not planned
