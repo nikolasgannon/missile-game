@@ -1,6 +1,6 @@
 # Contributing to Missile Game
 
-Thanks for helping make a fun Android game that respects players. No ads, no gems, no paywalls, ever.
+Thanks for helping make a fun Android game that respects players. No ads, no paid gems, no paywalls, ever.
 
 This project is early and everyone is welcome, whether you write code, test builds, draw, write or just have a good idea.
 

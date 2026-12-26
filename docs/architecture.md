@@ -6,7 +6,7 @@ Missile Game is a React 19 and Three.js game bundled with Vite 8 and wrapped as 
 
 ```text
 src/
-  App.tsx              Top-level UI state: menus, modals, save wiring, HUD callbacks
+  App.tsx              Top-level UI state, menus, modals, save wiring, HUD callbacks
   main.tsx             React mount plus old-WebView guard flag
   index.css            Tailwind import, fonts, shared animation keyframes
   components/
@@ -16,7 +16,7 @@ src/
     Modals.tsx         Run summary, Tech Lab, Aero Hangar, Supply Crates, Spin Wheel, Settings, Pause, Booster
     SvgIcons.tsx       Inline SVG icons
   game/
-    config.ts          Data tables: craft, levels, upgrades, hardware, crates, wheel
+    config.ts          Data tables for craft, levels, upgrades, hardware, crates, wheel
     economy.ts         Save data, payouts, upgrade pricing, hardware and booster rules
     physics.ts         Terrain, launch, flight, glide, fuel, skid, craters and targets
     engine.ts          Three.js scene, game loop, camera, effects and HUD snapshot callbacks
@@ -24,9 +24,11 @@ src/
     textures.ts        Procedural canvas textures
     audio.ts           Web Audio sound engine and mute state
     pools.ts           Zero-allocation visual effect pools
-    game.test.ts       Node test rules covering economy and physics (23 tests)
+    game.test.ts       Node test rules covering economy and physics
 android/               Committed Capacitor Android project (Gradle, manifest, resources)
-docs/decisions/        Short decision notes (packaging, and ad model in the private repo)
+.github/workflows/
+  ci.yml               GitHub Actions checks for lint, tests and build
+docs/decisions/        Short decision notes (Android packaging)
 capacitor.config.ts    App ID, app name and webDir for Capacitor
 index.html             HTML shell, fonts, favicon, old-WebView help overlay
 vite.config.ts         Vite plugins, path alias and build settings
@@ -35,7 +37,7 @@ vite.config.ts         Vite plugins, path alias and build settings
 ## How a run flows
 
 1. `App.tsx` loads the player save from `localStorage` through `economy.ts` and shows the upgrade pad.
-2. Tapping **Tap to Launch** hands control to `MissileGameEngine` in `engine.ts`, which mounts the Three.js renderer inside the canvas container.
+2. `App.tsx` mounts `MissileGameEngine` in `engine.ts` once on initial load inside the canvas container. Tapping **Tap to Launch** calls `enterReadyToAim()` to start aiming.
 3. Each frame the engine steps `physics.ts` for the missile, terrain and targets, updates `audio.ts`, and reports a `HudSnapshot` to `App.tsx` for the HUD components.
 4. When the run ends, `economy.ts` calculates the payout, `App.tsx` shows the run summary modal and saves progress.
 5. `config.ts` is the single place for balance tables and level data. `game.test.ts` locks the rules.
@@ -52,6 +54,7 @@ vite.config.ts         Vite plugins, path alias and build settings
 | Sound | `src/game/audio.ts` |
 | Buttons, HUD, modals | `src/components/` and `src/App.tsx` |
 | Android shell, icons, permissions, app ID | `android/` and `capacitor.config.ts` |
+| CI workflow checks | `.github/workflows/ci.yml` |
 
 ## Rules that keep it clean
 

@@ -13,7 +13,7 @@ Missile Game is an Android arcade game built in Google AI Studio and released as
 
 Started by [Nikolas Gannon](https://nikolasgannon.com.au).
 
-> **Status: playtest v1.0.0.** The first signed ad-free APK is live on the [Releases page](https://github.com/nikolasgannon/missile-game/releases/tag/v1.0.0). See the [roadmap](ROADMAP.md) for what lands next.
+> **Playtest v1.0.0.** The first signed ad-free APK is live on the [Releases page](https://github.com/nikolasgannon/missile-game/releases/tag/v1.0.0). See the [roadmap](ROADMAP.md) for what lands next.
 
 ## Install on your Android phone
 
@@ -46,7 +46,7 @@ See [ROADMAP.md](ROADMAP.md) for the full list, or follow live progress on the [
 - [x] Package the game as an Android app, test it on Android 10 to 17 and a real phone
 - [x] Publish the signed v1.0.0 playtest APK
 - [ ] Open up approachable gameplay, accessibility and docs issues for contributors
-- [ ] Stable ad-free release: proper icon and splash, screenshots, wider playtesting
+- [ ] Stable ad-free release with a proper icon and splash, screenshots and wider playtesting
 
 ## Ways to help
 
@@ -81,7 +81,7 @@ npm test
 npm run build
 ```
 
-`npm test` runs the 23 game rule tests in `src/game/game.test.ts`.
+`npm test` runs the game rule tests in `src/game/game.test.ts`.
 
 ## Build the Android app
 
@@ -94,15 +94,15 @@ The Android app wraps the same web build with Capacitor and lives in `android/`.
 | Signed release APK | `npm run android:release` | `android/app/build/outputs/apk/release/app-release.apk` |
 | Install release on a connected phone | `adb install -r android/app/build/outputs/apk/release/app-release.apk` | |
 
-Current ad-free Android version: **1.0.0** (versionCode 1).
+Current ad-free Android version is **1.0.0** (versionCode 1).
 
-Release signing reads a keystore kept outside this repository: `~/.missile-game/keystore.properties` by default, or set `MISSILE_KEYSTORE_PROPERTIES` to another path. That file points at the keystore (`~/.missile-game/missile-game-release.jks` for Nik) plus the alias and passwords. No key material ever goes in this repo. Without that file the release build still compiles, as an unsigned APK.
+Release signing reads a keystore kept outside this repository, using `~/.missile-game/keystore.properties` by default or `MISSILE_KEYSTORE_PROPERTIES` if set. That file points at your local release keystore (for example `~/.missile-game/release.jks`) plus the alias and passwords. No key material ever goes in this repo. Without that file the release build still compiles, as an unsigned APK.
 
 The release APK uses a different signing key from the debug APK, so switching a phone from debug to release needs an uninstall first, which clears local saves. Back up the keystore offline. Losing it means future updates need a new signing identity.
 
 Tested on Android 10 through 17 emulators (API 29, 30, 31, 33, 34, 35, 36 and 37) and on a CMF Phone 2 Pro running Android 16. The app icon and splash are still Capacitor placeholders.
 
-Why Capacitor and how the Android floor was chosen: [docs/decisions/0001-android-packaging.md](docs/decisions/0001-android-packaging.md).
+See [docs/decisions/0001-android-packaging.md](docs/decisions/0001-android-packaging.md) for why Capacitor and the Android floor were chosen.
 
 ## What is in the game
 
@@ -125,11 +125,13 @@ src/
   components/          HUDs, modals, upgrade dock and SVG icons
   game/                config, economy, physics, engine, models, textures, audio, pools, tests
 android/               committed Capacitor Android project
+.github/workflows/
+  ci.yml               GitHub Actions checks for lint, tests and build
 docs/                  architecture map and decision notes
 capacitor.config.ts    Android app ID, name and web directory
 ```
 
-Full map, run flow and where to change things: [docs/architecture.md](docs/architecture.md).
+See [docs/architecture.md](docs/architecture.md) for the full map, run flow and where to change things.
 
 ## Project focus
 
